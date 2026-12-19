@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://cezze-sys.github.io/website/sitemap.xml
+Sitemap: https://cesarvromman.com/sitemap.xml
