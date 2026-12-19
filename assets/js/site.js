@@ -68,7 +68,7 @@
     if (!slot) return;
     slot.className = "site-footer";
     slot.innerHTML = "<span>© " + new Date().getFullYear() + " Cesar Vromman · Brussels</span>" +
-      "<span><a href=\"mailto:cesarvromman@gmail.com\">cesarvromman@gmail.com</a> · " +
+      "<span><a href=\"mailto:contact@cesarvromman.com\">contact@cesarvromman.com</a> · " +
       "<a href=\"https://www.instagram.com/c3zzzzz3/\" target=\"_blank\" rel=\"noopener\">Instagram</a></span>";
   }
 
