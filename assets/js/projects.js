@@ -129,8 +129,8 @@ window.PROJECTS = [
     with: "TransfoCollect",
     type: ["performance"],
     image: "cabaret-ferme.webp",
-    summary: "De macht is ontspoord. Tijd voor een show! TransfoCollect opent een cabaret met eigenzinnige regels en foute figuren.",
-    text: ["De macht is ontspoord. De mensen zijn moegestreden en uitgeblust. Tijd voor een show! TransfoCollect opent een cabaret met eigenzinnige regels en foute figuren. Real-time devils, exorcisme en ridders zonder ronde tafels. Don't shoot the pianist!"],
+    summary: "Power has gone off the rails. Time for a show! TransfoCollect opens a cabaret with its own stubborn rules and shady characters.",
+    text: ["Power has gone off the rails. People are worn out and burnt out. Time for a show! TransfoCollect opens a cabaret with its own stubborn rules and shady characters. Real-time devils, exorcism and knights without a round table. Don't shoot the pianist!"],
     links: [{ label: "TransfoCollect", url: "https://www.transfocollect.com/projecten/cabaret-ferme" }]
   },
   {
@@ -222,7 +222,7 @@ window.PROJECTS = [
     type: ["video"],
     image: "als-reuzen-sterven.webp",
     summary: "A film by Jan Vromman: three generations of Vrommans and the street life around Flemish festivities.",
-    text: ["In 'Als Reuzen Sterven' vertelt regisseur Jan Vromman via een intieme familiegeschiedenis van drie generaties Vrommans het universele verhaal van het straatgebeuren dat plaatsvindt rond de vele feesten en manifestaties in Vlaanderen."],
+    text: ["In Als Reuzen Sterven (When Giants Die), director Jan Vromman tells the intimate story of three generations of Vrommans, and through it the universal story of the street life around the many festivities and parades in Flanders."],
     links: [{ label: "More info", url: "https://pleasereleaseme.be/als-reuzen-sterven-december" }]
   },
   {
@@ -319,5 +319,18 @@ window.WIP = [
     image: "eish-installation-2.webp",
     text: "Nostalgia for 2026, still in development. After a first work-in-progress setup at Mutation Festival (November 2026), I'm deepening the dramaturgy, pushing it from a constructed, mediated nostalgia toward a gamified, monetised one, and developing the installation further.",
     links: [{ label: "See the project", url: "everything-is-still-here.html" }]
+  },
+  {
+    title: "Le parti du rêve du logement",
+    year: 2026,
+    type: "Participatory theatre, workshop phase",
+    text: [
+      "A participatory theatre trajectory with the group Alarm in Brussels, about housing and the right to dream of a home. The participants are not actors: the piece grows out of regular workshops (ateliers) where we play, improvise and build the material together.",
+      "We watch films about collective struggles and talk about the strategies in them, and from there we are starting to invent the characters the participants want to play."
+    ],
+    steps: [
+      "2026: workshops with the group",
+      "Next: building characters and scenes"
+    ]
   },
 ];

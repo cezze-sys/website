@@ -7,7 +7,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const SITE_URL = "https://cesarvromman.com";   // change if the domain changes
+const SITE_URL = "https://cesarvromman.com";   // change this when you have your own domain
 const ROOT = __dirname;
 const IMG = "assets/img/";
 const TYPES = { performance: "Performance", video: "Video & installation", workshop: "Workshops", research: "Research" };

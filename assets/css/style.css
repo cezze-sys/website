@@ -212,3 +212,24 @@ cite { font-style: normal; color: var(--muted); font-size: 12px; }
 .cv dl { display: grid; grid-template-columns: 52px 1fr; gap: 6px 16px; margin: 0; }
 .cv dt { color: var(--muted); }
 .cv dd { margin: 0; }
+
+/* Work page: grid / list toggle */
+.view-toggle { display: flex; gap: 0; margin: -20px 0 28px; font-size: 12px; }
+.view-toggle button {
+  font: inherit; background: none; border: 0; padding: 2px 0; margin-right: 14px;
+  color: var(--muted, #777); cursor: pointer; text-decoration: none;
+}
+.view-toggle button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.work-list { border-top: 1px solid var(--ink); margin-bottom: 48px; }
+.work-list .row {
+  display: grid; grid-template-columns: 60px 1fr 1fr 220px; gap: 16px; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px solid #ddd; color: var(--ink); text-decoration: none;
+}
+.work-list .row:hover .row-title { color: var(--accent); }
+.work-list .row-title { font-weight: 700; }
+.work-list .row-with, .work-list .kind, .work-list .year { font-size: 12px; color: var(--muted, #777); }
+.work-list .award { color: var(--accent); font-weight: 400; }
+@media (max-width: 700px) {
+  .work-list .row { grid-template-columns: 48px 1fr; gap: 4px 12px; }
+  .work-list .row-with, .work-list .kind { grid-column: 2; }
+}

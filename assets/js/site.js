@@ -80,10 +80,36 @@
     var list = visible();
     var active = (location.hash || "").replace("#", "") || "all";
 
+    var view = "grid";
+    try { view = localStorage.getItem("works-view") || "grid"; } catch (e) {}
+
+    function renderList(items) {
+      grid.className = "work-list";
+      items.forEach(function (p) {
+        grid.appendChild(el("a", { class: "row", href: p.slug + ".html" }, [
+          el("span", { class: "year", text: String(p.year) }),
+          el("span", { class: "row-title" }, [
+            el("span", { text: p.title }),
+            p.award ? el("span", { class: "award", text: " ★" }) : null
+          ]),
+          el("span", { class: "row-with", text: p.with ? "with " + p.with : "" }),
+          el("span", { class: "kind", text: (p.type || []).map(function (t) { return TYPES[t]; }).join(", ") })
+        ]));
+      });
+    }
+
     function render() {
       grid.innerHTML = "";
-      list.filter(function (p) { return active === "all" || (p.type || []).indexOf(active) > -1; })
-        .forEach(function (p) {
+      var items = list.filter(function (p) { return active === "all" || (p.type || []).indexOf(active) > -1; });
+      Array.prototype.forEach.call(document.querySelectorAll(".view-toggle button"), function (b) {
+        b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false");
+      });
+      Array.prototype.forEach.call(filters.querySelectorAll("button"), function (b) {
+        b.setAttribute("aria-pressed", b.dataset.type === active ? "true" : "false");
+      });
+      if (view === "list") { renderList(items); return; }
+      grid.className = "grid";
+      items.forEach(function (p) {
           grid.appendChild(el("a", { class: "card", href: p.slug + ".html" }, [
             el("div", { class: "card-img" + (p.image ? "" : " no-img") }, [
               p.image ? el("img", { src: IMG + p.image, alt: "", loading: "lazy", style: p.focus ? "object-position: center " + p.focus : "" }) : el("span", { text: p.title })
@@ -97,10 +123,18 @@
             p.with ? el("p", { class: "card-credit", text: "with " + p.with }) : null
           ]));
         });
-      Array.prototype.forEach.call(filters.querySelectorAll("button"), function (b) {
-        b.setAttribute("aria-pressed", b.dataset.type === active ? "true" : "false");
-      });
     }
+    var toggle = el("div", { class: "view-toggle", role: "group", "aria-label": "View" });
+    [["grid", "Grid"], ["list", "List"]].forEach(function (v) {
+      var b = el("button", { type: "button", "data-view": v[0], text: v[1] });
+      b.addEventListener("click", function () {
+        view = v[0];
+        try { localStorage.setItem("works-view", view); } catch (e) {}
+        render();
+      });
+      toggle.appendChild(b);
+    });
+    filters.parentNode.insertBefore(toggle, filters.nextSibling);
     var keys = ["all"].concat(Object.keys(TYPES));
     keys.forEach(function (k) {
       var used = k === "all" || list.some(function (p) { return (p.type || []).indexOf(k) > -1; });
